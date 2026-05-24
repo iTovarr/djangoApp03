@@ -1,0 +1,10 @@
+<h1>🗳️ Sondeo Electoral Ciudadano</h1>
+<form method="POST">
+    {% csrf_token %} {% for pregunta in preguntas %}
+        <div style="margin-bottom: 20px;">
+            <label><strong>{{ pregunta }}</strong></label><br>
+            <input type="text" name="voto_{{ forloop.counter }}" required>
+        </div>
+    {% endfor %}
+    <button type="submit">Enviar Sondeo</button>
+</form>

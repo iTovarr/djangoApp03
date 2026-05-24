@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Panel de Resultados Electorales</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .progress-bar { background-color: #e9ecef; border-radius: 5px; width: 100%; height: 20px; }
+        .progress-fill { background-color: #28a745; height: 100%; border-radius: 5px; text-align: center; color: white; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>📊 Panel de Resultados: Elecciones Perú</h1>
+    <h3>Votos Totales Contabilizados: {{ total_votos }}</h3>
+
+    <table>
+        <tr>
+            <th>Pregunta</th>
+            <th>Candidato</th>
+            <th>Votos</th>
+            <th>Tendencia (Porcentaje)</th>
+        </tr>
+        {% for c in candidatos %}
+        <tr>
+            <td>{{ c.pregunta.texto_pregunta }}</td>
+            <td><strong>{{ c.nombre }}</strong></td>
+            <td>{{ c.votos }}</td>
+            <td>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ c.porcentaje }}%;">
+                        {{ c.porcentaje|stringformat:".1f" }}%
+                    </div>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+        <a href="{% url 'crear_pregunta' %}">➕ Nueva Encuesta</a> | 
+        <a href="{% url 'crear_opcion' %}">👥 Registrar Figuras Públicas</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<h2>Paso 1: Crear Pregunta Electoral</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar Pregunta y Continuar</button>
+</form>

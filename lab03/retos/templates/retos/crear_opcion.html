@@ -1,0 +1,8 @@
+<h2>Paso 2: Registrar Candidatos</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Agregar Candidato</button>
+</form>
+<hr>
+<a href="/retos/resultados/">Terminar y ver resultados</a>
